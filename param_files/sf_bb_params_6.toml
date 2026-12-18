@@ -1,0 +1,10 @@
+# Package-generation bounding box for n_depots = 6.
+# Matches the real full-SF box used for n_depots = 5 (sf_bb_params.toml),
+# which is also the exact extent covered by the Halton travel-time network
+# (points.csv / travel_time_matrix.csv). Kept identical to the nominal box
+# on purpose: for a fleet-configuration sweep, the task-arrival area must
+# stay fixed across depot counts so only n_depots/depot placement varies.
+LATSTART = 37.707040
+LONSTART = -122.507640
+LATEND = 37.79687152841195
+LONEND = -122.39409426094448
