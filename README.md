@@ -1,4 +1,4 @@
-## Note! This code is being cleaned for public release... clean version will be done by 10/01/2026 
+#### Note! This code is being cleaned for public release... email maria_mendoza@berkeley.edu for questions
 # Link to paper: https://arxiv.org/abs/2604.11954
 
 ## Project Overview
@@ -77,4 +77,8 @@ Global singleton initialized once via `initialize_travel_model(tree, matrix)`. T
 - CSV logs are written via `scripts/csv_logger.py` (`CSVLogger`) to the run's output directory
 - Key CSVs: `drone_assignment.csv`, `computational_efficiency_metrics.csv`
 - Log level controlled by `--log-level`; log file: `sim_{baseline}.log` in the output directory
+
+## Slides presented at the IEEE Controls and Decision Conference (CDC), Honolulu, Hawai'i 2026
+[_CDC_26__Dynamic_Multi_Robot_Task_Allocation_under_Uncertainty_and_Communication_Constraints_A_Game_Theoretic_Approach (7).pdf](https://github.com/user-attachments/files/36530958/_CDC_26__Dynamic_Multi_Robot_Task_Allocation_under_Uncertainty_and_Communication_Constraints_A_Game_Theoretic_Approach.7.pdf)
+
 
