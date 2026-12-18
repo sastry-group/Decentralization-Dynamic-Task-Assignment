@@ -66,8 +66,8 @@ TRAVELTIME_EST = PARAM_FILES / "scoba_data.npz"
 PARAMS_BY_DEPOTS = {
     2: str(PARAM_FILES / "sf_bb_params_2dpts_test.toml"),
     5: str(PARAM_FILES / "sf_bb_params.toml"),
-    6: str(PARAM_FILES / "sf_bb_params_more_overlap.toml"),
-    10: str(PARAM_FILES / "sf_bb_params_10dpts.toml"),
+    6: str(PARAM_FILES / "sf_bb_params.toml"),
+    10: str(PARAM_FILES / "sf_bb_params.toml"),
 }
 
 # (n_depots, density) -> params file. Only non-nominal densities go here.
@@ -76,13 +76,27 @@ PARAMS_BY_DEPOTS_DENSITY = {
     (5, "broad"):  str(PARAM_FILES / "sf_bb_params_broad.toml"),
 }
 
+# DEPOT_COORDS = [
+#     (37.774524, -122.473656),
+#     (37.751751, -122.410654),
+#     (37.718779, -122.462401),
+#     (37.789290, -122.426797),
+#     (37.739611, -122.492203),
+# ]
 DEPOT_COORDS = [
-    (37.774524, -122.473656),
-    (37.751751, -122.410654),
-    (37.718779, -122.462401),
-    (37.789290, -122.426797),
-    (37.739611, -122.492203),
+    (37.774524, -122.473656),  # Cole Valley / GG Park panhandle
+    (37.751751, -122.410654),  # Bernal Heights / Precita
+    (37.718779, -122.462401),  # Merced Manor / SF State
+    (37.789290, -122.426797),  # Russian Hill / Nob Hill
+    (37.739611, -122.492203),  # Forest Hill / West Portal
+    (37.774900, -122.501000),  # Outer Richmond
+    (37.714700, -122.401300),  # Visitacion Valley
+    (37.792500, -122.438200),  # Pacific Heights
+    (37.724700, -122.433000),  # Excelsior / Portola
+    (37.759500, -122.400000),  # Potrero Hill / Dogpatch
 ]
+
+
 
 
 def resolve_params_file(n_depots: int, density: str) -> str:

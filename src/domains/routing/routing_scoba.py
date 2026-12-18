@@ -9,18 +9,21 @@ from solver.scoba_tree_search import generate_search_tree, get_next_attempt_idx
 from solver.scoba_conflict_resolution import SCoBAAlgorithm
 
 from domains.routing.routing_types import EuclideanLatLongMetric, convert_to_vector
-from domains.routing.travel_model import delivery_success_prob, sample_true_delivery_return_time
+from domains.routing.travel_model import delivery_success_prob, delivery_success_prob_ibr,sample_true_delivery_return_time
 
 
 TaskUtil = namedtuple("TaskUtil", ["task", "util"])
 
 
+# def make_success_prob_fn(std_scale, drone_nm):
+#     def success_prob(ref_time, ie):
+#         return delivery_success_prob(ref_time=ref_time, ie=ie, std_scale=std_scale)
+#     return success_prob
+
 def make_success_prob_fn(std_scale, drone_nm):
     def success_prob(ref_time, ie):
-        return delivery_success_prob(ref_time=ref_time, ie=ie, std_scale=std_scale)
+        return delivery_success_prob_ibr(ref_time=ref_time, ie=ie, std_scale=std_scale)   # was delivery_success_prob
     return success_prob
-
-
 
 def scoba_routing(server, routing_sim, rng: Any = None, csv_logger=None, trial_id=None, time_step=None,
                   comms_dict=None, allow_overlap=False, depot_order=None) -> None:

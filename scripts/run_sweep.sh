@@ -11,20 +11,25 @@ TIMESTEPS=200
 N_DRONES=15
 N_DEPOTS=5
 INIT_METHOD="empty"
-NUM_INIT_REQUESTS=100
-PKG_DENSITY="narrow"
+NUM_INIT_REQUESTS=22
+PKG_DENSITY="nominal" #then narrow
 
 # ── Sweep axes (edit these lists) ─────────────────────────────
 # ALGOS=("edd" "hungarian" "ibr" "scoba")
-ALGOS=("ibr")
+ALGOS=("ibr" "hungarian")
 # ALGOS=("scoba")
 DEPOT_ORDERS=("random")
-COMMS_MODES=("full" "rm_12_31_43" "none" "rm_12_31" "rm_12")
-# COMMS_MODES=("brm_12_45" "ring" "star" "brm_12" "none" "full")
-# REQ_PROBS=(0.5 0.75 1.0)
+# COMMS_MODES=("chain")
+# COMMS_MODES=("full" "rm_12_31_43" "none" "rm_12_31" "rm_12")
+COMMS_MODES=("brm_12" "ring" "star" "none")
+# COMMS_MODES=("full")
+
+# COMMS_MODES=( "none" "full")
+# REQ_PROBS=(0.5)
+
 REQ_PROBS=(0.5)
-# TIME_WINDOWS=(15 30 45)
-TIME_WINDOWS=(45)
+# TIME_WINDOWS=(15 45)
+TIME_WINDOWS=(30)
 
 # ── Output directory ──────────────────────────────────────────
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
@@ -56,7 +61,7 @@ for ALGO in "${ALGOS[@]}"; do
           LOG="${RUN_DIR}/run.log"
 
           # scoba does not take overlapping claims
-          if [ "${ALGO}" = "scoba-full" ]; then
+          if [ "${ALGO}" = "scoba" ] && [ "${COMMS}" = "full" ]; then
             OVERLAP_FLAG=()
             OVERLAP_TAG="no"
           else

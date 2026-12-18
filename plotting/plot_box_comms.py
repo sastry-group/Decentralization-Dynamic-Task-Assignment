@@ -14,12 +14,12 @@ matplotlib.rcParams.update({
     "ps.fonttype":        42,  
     "font.family":        "serif",
     "font.serif":         ["Times New Roman", "DejaVu Serif"],
-    "font.size":          13,
-    "axes.titlesize":     13,
-    "axes.labelsize":     13,
-    "xtick.labelsize":    12,
-    "ytick.labelsize":    12,
-    "legend.fontsize":    12,
+    "font.size":          16,
+    "axes.titlesize":     16,
+    "axes.labelsize":     16,
+    "xtick.labelsize":    16,
+    "ytick.labelsize":    16,
+    "legend.fontsize":    16,
     "legend.framealpha":  0.9,
     "legend.edgecolor":   "0.8",
     "axes.spines.top":    False,
@@ -27,8 +27,8 @@ matplotlib.rcParams.update({
     "axes.linewidth":     0.8,
     "xtick.major.width":  0.8,
     "ytick.major.width":  0.8,
-    "figure.dpi":         300,
-    "savefig.dpi":        300,
+    "figure.dpi":         500,
+    "savefig.dpi":        500,
     "savefig.bbox":       "tight",
     "savefig.pad_inches": 0.05,
 })
@@ -39,28 +39,44 @@ matplotlib.rcParams.update({
 FIX_PROB = 0.5
 FIX_WIN  = 30
 
-BASE_DIR   = "results/logs/4Paper_pareto"
-# BASE_DIR = "results/logs/4Paper_commsGraphs_multiAlgo"
+# BASE_DIR   = "results/logs/4Paper_pareto"
+BASE_DIR = "results/test/4Paper_commsGraphs_multiAlgo"
 OUTPUT_DIR = "results"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Ordered least → most communication
 # COMMS_ORDER = ["none", "star", "ring", "brm_12_45", "brm_12", "full"]
-COMMS_ORDER = ["none", "rm_12_31_43", "rm_12_31","rm_12","full"]
+COMMS_ORDER = ["none", "star", "ring", "brm_12", "full"]
+# COMMS_ORDER = ["none", "rm_12_31_43", "rm_12_31","rm_12","full"]
 
 COMMS_LABELS = {
-    "none":      "$\\gamma(G)=5$\n(No-comms)",
+    "none":      "$\\alpha^*(G)=5$\n(No-comms)",
     # "none":      "No-comms",
-    "brm_12":    "1-edge\nremoved",
-    "brm_12_45": "2-edges\nremoved",
-    "star":      "Star",
-    "ring":      "Ring",
-    "full":      "$\\gamma(G)=1$\n(Full-comms)",
+    "brm_12":    "$\\alpha^*(G)=2$\n1-edge\nremoved",
+    # "brm_12_45": "2-edges\nremoved",
+    "star":      "$\\alpha^*(G)=4$\nStar",
+    "ring":      "$\\alpha^*(G)=2.5$\nRing",
+    "full":      "$\\alpha^*(G)=1$\n(Full-comms)",
     # "full":      "Full-comms",
-    "rm_12":       "$\\gamma(G)=2$",
-    "rm_12_31":    "$\\gamma(G)=3$",
-    "rm_12_31_43": "$\\gamma(G)=4$",
+    # "rm_12":       "$\\gamma(G)=2$",
+    # "rm_12_31":    "$\\gamma(G)=3$",
+    # "rm_12_31_43": "$\\gamma(G)=4$",
 }
+
+# COMMS_LABELS = {
+#     "none":      "$\\gamma(G)=5$\n(No-comms)",
+#     # "none":      "No-comms",
+#     "brm_12":    "1-edge\nremoved",
+#     "brm_12_45": "2-edges\nremoved",
+#     "star":      "Star",
+#     "ring":      "Ring",
+#     "full":      "$\\gamma(G)=1$\n(Full-comms)",
+#     # "full":      "Full-comms",
+#     "rm_12":       "$\\gamma(G)=2$",
+#     "rm_12_31":    "$\\gamma(G)=3$",
+#     "rm_12_31_43": "$\\gamma(G)=4$",
+# }
+
 
 # ── Algorithm styles ──────────────────────────────────────────────────────────
 ALGO_STYLE = {
@@ -167,7 +183,7 @@ n_algos   = len(algorithms)
 n_comms   = len(comms_found)
 # Each comms group occupies 1 unit on x; algorithms are spread within that
 group_w   = 0.7                        # total width allocated per comms group
-box_w     = group_w / n_algos * 0.82  # individual box width
+box_w     = group_w / n_algos * 0.62  # individual box width
 x_centers = np.arange(n_comms)        # one tick per comms level
 
 def algo_offsets(n):
@@ -180,7 +196,7 @@ offsets = algo_offsets(n_algos)
 # ══════════════════════════════════════════════════════════════════════════════
 # Figure (a): Boxplot — fraction late
 # ══════════════════════════════════════════════════════════════════════════════
-fig1, ax1 = plt.subplots(figsize=(7.0, 3.1))
+fig1, ax1 = plt.subplots(figsize=(6.0, 2.7))
 
 for a_idx, algo in enumerate(algorithms):
     name, color, marker = algo_style(algo)
@@ -232,8 +248,8 @@ ax1.legend(ncol=4, frameon=True, handlelength=1.0,
 # ax1.text(-0.11, 1.02, "(a)", transform=ax1.transAxes,
 #          fontsize=11, fontweight="bold", va="top")
 
-fig1.savefig(os.path.join(OUTPUT_DIR, f"box_late_comms_{fname_meta}_dir_short.pdf"))
-fig1.savefig(os.path.join(OUTPUT_DIR, f"box_late_comms_{fname_meta}_dir_short.png"))
+fig1.savefig(os.path.join(OUTPUT_DIR, f"box_late_comms_{fname_meta}_dir_short_new.pdf"))
+fig1.savefig(os.path.join(OUTPUT_DIR, f"box_late_comms_{fname_meta}_dir_short_new.png"))
 plt.close(fig1)
 print(f"Saved → box_late_comms_{fname_meta}.pdf")
 
@@ -278,7 +294,7 @@ ax2.grid(axis="y", linewidth=0.5, linestyle=":", color="0.85", zorder=0)
 ax2.text(-0.07, 1.02, "(b)", transform=ax2.transAxes,
          fontsize=11, fontweight="bold", va="top")
 
-fig2.savefig(os.path.join(OUTPUT_DIR, f"dot_time_comms_{fname_meta}.pdf"))
-fig2.savefig(os.path.join(OUTPUT_DIR, f"dot_time_comms_{fname_meta}.png"))
+fig2.savefig(os.path.join(OUTPUT_DIR, f"dot_time_comms_{fname_meta}1226.pdf"))
+fig2.savefig(os.path.join(OUTPUT_DIR, f"dot_time_comms_{fname_meta}1226.png"))
 plt.close(fig2)
 print(f"Saved → dot_time_comms_{fname_meta}.pdf")

@@ -10,7 +10,7 @@ from scipy.stats import norm  # approximate Epanechnikov
 from solver.scoba_types import MODE, GenericAllocation as RoutingAllocation
 from .routing_types import RoutingSimulator, EuclideanLatLongMetric, convert_to_vector
 # from .routing_simulator import sample_true_delivery_return_time, travel_time_mean_minutes
-from .travel_model import  sample_true_delivery_return_time, delivery_success_prob
+from .travel_model import  sample_true_delivery_return_time, delivery_success_prob, delivery_success_prob_ibr
 
 from domains.routing.mcts import RoutingMCTSMDP
 import logging
@@ -166,7 +166,8 @@ def expected_hungarian(server: RoutingAllocation, routing_sim: RoutingSimulator,
 
         # Build cost matrix: rows=drones, cols=packages
         # Default 1.0 = infeasible (no interaction event / out of range)
-        cost = np.ones((n_d, n_p), dtype=float)
+        # cost = np.ones((n_d, n_p), dtype=float)
+        cost = np.zeros((n_d, n_p), dtype=float)
 
         for i, dn in enumerate(local_drones):
             for j, pkg in enumerate(available_pkgs):
@@ -181,21 +182,29 @@ def expected_hungarian(server: RoutingAllocation, routing_sim: RoutingSimulator,
                 # Use delivery_success_prob (matches Julia exactly):
                 # mu  = timestamps[SUCCESS] - timestamps[FINISH]  (avail - latest)
                 # cdf evaluated at timestamps[FINISH]             (latest time)
-                succ_prob = delivery_success_prob(
+                # succ_prob = delivery_success_prob(
+                #     ref_time=routing_sim.current_time,
+                #     ie=ie,
+                #     std_scale=routing_sim.tt_est_std_scale,
+                # )
+                # inside expected_hungarian, in the cost-matrix loop
+                succ_prob = delivery_success_prob_ibr(          # was: delivery_success_prob
                     ref_time=routing_sim.current_time,
                     ie=ie,
                     std_scale=routing_sim.tt_est_std_scale,
                 )
+                if succ_prob <= 0.0:
+                    continue            # leave cost = 1.0 -> treated as infeasible
                 cost[i, j] = -succ_prob * routing_sim.delivery_reward
 
-        if cost.min() >= 1.0:
+        if cost.min() >= 0.0:
             logging.info(f"[Hungarian] depot {depot_num}: all costs infeasible, skipping.")
             continue
 
         row_ind, col_ind = linear_sum_assignment(cost)
 
         for i, j in zip(row_ind, col_ind):
-            if cost[i, j] < 1.0:
+            if cost[i, j] < 0.0:
                 globally_assigned.add(available_pkgs[j]) 
 
         logging.info(f"[Hungarian] depot {depot_num} assignments: "
@@ -205,7 +214,7 @@ def expected_hungarian(server: RoutingAllocation, routing_sim: RoutingSimulator,
         # 7. Finalize assignments  — mirrors IBR's finalization exactly       #
         # ------------------------------------------------------------------ #
         for i, j in zip(row_ind, col_ind):
-            if cost[i, j] >= 1.0:          # infeasible cell, skip
+            if cost[i, j] >= 0.0:          # infeasible cell, skip
                 continue
 
             dn  = local_drones[i]

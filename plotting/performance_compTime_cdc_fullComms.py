@@ -68,11 +68,11 @@ DENSITY_LABELS = {
 
 # Base directories
 BASE_DIRS = {
-    "prob":   "results/logs/4Paper_dr15_dp5_steps200_dynT_win30_v2",
-    "window": "results/logs/4Paper_dr15_dp5_steps200_dynT_varyWin",
-    "drones": "results/logs/4Paper_varyDroneNum",
+    "prob":   "results/test/4Paper_dr15_dp5_steps200_dynT_win30_v2",
+    "window": "results/test/4Paper_dr15_dp5_steps200_dynT_varyWin",
+    "drones": "results/test/4Paper_varyDroneNum",
     "comms":  "results/logs/4Paper_commsGraphs_multiAlgo",   #
-    "density": "results/logs/4Paper_packageDensity"
+    "density": "results/test/4Paper_packageDensity"
 }
 
 
@@ -372,8 +372,8 @@ ax1.legend(ncol=2, frameon=True, handlelength=1.5,
 ax1.text(-0.20, 1.02, "(a)", transform=ax1.transAxes,
          fontsize=10, fontweight="bold", va="top")
 
-fig1.savefig(os.path.join(output_dir, f"late_{fname_tag}_{fname_meta}_short.pdf"))
-fig1.savefig(os.path.join(output_dir, f"late_{fname_tag}_{fname_meta}_short.png"))
+fig1.savefig(os.path.join(output_dir, f"late_{fname_tag}_{fname_meta}_tt26.pdf"))
+fig1.savefig(os.path.join(output_dir, f"late_{fname_tag}_{fname_meta}_tt26.png"))
 plt.close(fig1)
 
 
@@ -414,9 +414,7 @@ if comms_note:
 
 
 
-fig2.savefig(os.path.join(output_dir, f"time_{fname_tag}_{fname_meta}_short.pdf"))
-fig2.savefig(os.path.join(output_dir, f"time_{fname_tag}_{fname_meta}_short.png"))
+fig2.savefig(os.path.join(output_dir, f"time_{fname_tag}_{fname_meta}_tt26.pdf"))
+fig2.savefig(os.path.join(output_dir, f"time_{fname_tag}_{fname_meta}_tt26.png"))
 plt.close(fig2)
 
-print(f"Saved → late_{fname_tag}_{fname_meta}_short.pdf")
-print(f"Saved → time_{fname_tag}_{fname_meta}._shortpdf")

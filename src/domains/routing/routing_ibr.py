@@ -408,7 +408,15 @@ def iterative_best_response(server: RoutingAllocation, routing_sim: RoutingSimul
                 )
 
 
-                if u > best_util:
+                # if u > best_util:
+                #     best_util = u
+                #     best_ie = ie
+
+                eps = 1e-12
+                if (u > best_util + eps) or (
+                    best_ie is not None and abs(u - best_util) <= eps
+                    and ie.timestamps[MODE.FINISH] < best_ie.timestamps[MODE.FINISH]
+                ):
                     best_util = u
                     best_ie = ie
 
@@ -453,6 +461,7 @@ def iterative_best_response(server: RoutingAllocation, routing_sim: RoutingSimul
     logging.info("[IBR] Final assignments are: " + str(assigned))
 
     for dn, pkg in assigned.items():
+
         if pkg is None:
             continue    
         if allow_overlap is False:
