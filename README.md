@@ -48,6 +48,6 @@ param_files/
 ```
 
 ## Slides (CDC 2026, Honolulu)
-Slides from CDC 2026 (Honolulu) are [here](docs/slides/_CDC_26__Dynamic_Multi_Robot_Task_Allocation_under_Uncertainty_and_Communication_Constraints_A_Game_Theoretic_Approach (7).pdf).
+Slides from CDC 2026 (Honolulu) are [here](docs/slides/CDC2026_slides.pdf).
 
 
