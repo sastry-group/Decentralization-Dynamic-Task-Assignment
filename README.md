@@ -1,5 +1,5 @@
 #### Note! This code is being cleaned for public release... email maria_mendoza@berkeley.edu for questions
-# Link to paper: https://arxiv.org/abs/2604.11954
+#### Link to paper: https://arxiv.org/abs/2604.11954
 
 ## Project Overview
 
